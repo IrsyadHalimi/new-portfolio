@@ -1,0 +1,19 @@
+{
+  "profile": {
+    "name": "HELLO WORLD",
+    "role": "I'm RSYAD HALIMI - Programmer / Web Dev Enthusiast",
+    "motto": "Function Dictates Form."
+  },
+  "skills": ["React.js", "Laravel", "Node.js", "Tailwind CSS", "Docker", "CI/CD"],
+  "experience": [
+    { "year": "2026", "company": "Purwadhika", "role": "Job Connector Web Development" },
+    { "year": "2025", "company": "Telkomsigma", "role": "Fullstack Developer Candidate" }
+  ],
+  "projects": [
+    { "title": "Safe-Task-API", "desc": "Containerized Task Management with Docker and CI/CD implementation.", "tags": ["Node.js", "Docker"] },
+    { "title": "Mining Fleet System", "desc": "Real-time dump truck monitoring system for industrial mining.", "tags": ["Laravel", "IoT"] }
+  ],
+  "certifications": [
+    { "title": "Diploma 3 Sistem Informasi", "issuer": "Universitas Bina Sarana Informatika" }
+  ]
+}
