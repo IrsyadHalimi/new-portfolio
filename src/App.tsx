@@ -60,9 +60,9 @@ export default function App() {
           content="Full Stack Developer specializing in enterprise-grade web applications. Proficient in a diverse tech stack including Laravel, Express.js, and React.js, complemented by hands-on experience in Google Cloud infrastructure. I bridge the gap between complex industrial logic and seamless user experiences, focusing on system efficiency and SQL performance optimization for the mining and manufacturing industries." 
         />
         
-        {/* Opsional: Bagus untuk Social Media (Open Graph) */}
-        <property property="og:title" content="Toko Online Keren | Beranda" />
-        <property property="og:description" content="Promo gratis ongkir setiap hari!" />
+        {/* Bagus untuk Social Media (Open Graph) - SUDAH DIPERBAIKI */}
+        <meta property="og:title" content="Toko Online Keren | Beranda" />
+        <meta property="og:description" content="Promo gratis ongkir setiap hari!" />
       </Helmet>
       <BackgroundCanvas color={themeColor.value} />
       
