@@ -1,0 +1,8 @@
+{
+  "name": "Irsyad's Portfolio",
+  "description": "A minimalist, mono-themed personal portfolio with interactive canvas drawing and scroll-synchronized navigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
