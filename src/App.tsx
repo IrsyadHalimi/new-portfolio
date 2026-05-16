@@ -8,6 +8,7 @@ import { motion, useScroll, useSpring } from 'motion/react';
 import { CONTENTS, Language, PROJECTS, THEME_COLORS } from './constants';
 import Sidebar from './components/Sidebar';
 import BackgroundCanvas from './components/BackgroundCanvas';
+import { Helmet } from 'react-helmet-async';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('EN');
@@ -49,6 +50,20 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen transition-colors duration-500">
+      <Helmet>
+        {/* Mengatur Judul Halaman */}
+        <title>Irsyad Halimi - Web Portfolio</title>
+        
+        {/* Mengatur Deskripsi Meta untuk Google */}
+        <meta 
+          name="description" 
+          content="Full Stack Developer specializing in enterprise-grade web applications. Proficient in a diverse tech stack including Laravel, Express.js, and React.js, complemented by hands-on experience in Google Cloud infrastructure. I bridge the gap between complex industrial logic and seamless user experiences, focusing on system efficiency and SQL performance optimization for the mining and manufacturing industries." 
+        />
+        
+        {/* Opsional: Bagus untuk Social Media (Open Graph) */}
+        <property property="og:title" content="Toko Online Keren | Beranda" />
+        <property property="og:description" content="Promo gratis ongkir setiap hari!" />
+      </Helmet>
       <BackgroundCanvas color={themeColor.value} />
       
       {/* HUD: Controls */}

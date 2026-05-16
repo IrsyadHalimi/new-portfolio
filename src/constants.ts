@@ -26,7 +26,7 @@ export const CONTENTS: Record<Language, Content> = {
   EN: {
     hero: {
       greeting: "Hello, I'm Irsyad",
-      description: "Full-Stack Developer specializing in enterprise-grade web applications. Proficient in a diverse tech stack including Laravel, Express.js, and React.js, complemented by hands-on experience in Google Cloud infrastructure. I bridge the gap between complex industrial logic and seamless user experiences, focusing on system efficiency and SQL performance optimization for the mining and manufacturing industries.",
+      description: "Full Stack Developer specializing in enterprise-grade web applications. Proficient in a diverse tech stack including Laravel, Express.js, and React.js, complemented by hands-on experience in Google Cloud infrastructure. I bridge the gap between complex industrial logic and seamless user experiences, focusing on system efficiency and SQL performance optimization for the mining and manufacturing industries.",
     },
     navigation: {
       about: "About Me",
@@ -40,13 +40,13 @@ export const CONTENTS: Record<Language, Content> = {
       company: "COMPANY A",
       role: "Full Stack Developer",
       period: "2025 - 2026",
-      description: "Full-Stack Developer specializing in enterprise-grade web applications. Proficient in a diverse tech stack including Laravel, Express.js, and React.js, complemented by hands-on experience in Google Cloud infrastructure. I bridge the gap between complex industrial logic and seamless user experiences, focusing on system efficiency and SQL performance optimization for the mining and manufacturing industries.",
+      description: "Full Stack Developer specializing in enterprise-grade web applications. Proficient in a diverse tech stack including Laravel, Express.js, and React.js, complemented by hands-on experience in Google Cloud infrastructure. I bridge the gap between complex industrial logic and seamless user experiences, focusing on system efficiency and SQL performance optimization for the mining and manufacturing industries.",
     },
   },
   ID: {
     hero: {
       greeting: "Halo, Saya Irsyad",
-      description: "Pengembang Full-Stack yang berspesialisasi dalam aplikasi web tingkat perusahaan. Mahir dalam berbagai tumpukan teknologi termasuk Laravel, Express.js, dan React.js, dilengkapi dengan pengalaman langsung dalam infrastruktur Google Cloud. Saya menjembatani kesenjangan antara logika industri yang kompleks dan pengalaman pengguna yang mulus, berfokus pada efisiensi sistem dan optimalisasi kinerja SQL untuk industri pertambangan dan manufaktur.",
+      description: "Pengembang Full Stack yang berspesialisasi dalam aplikasi web tingkat perusahaan. Mahir dalam berbagai tumpukan teknologi termasuk Laravel, Express.js, dan React.js, dilengkapi dengan pengalaman langsung dalam infrastruktur Google Cloud. Saya menjembatani kesenjangan antara logika industri yang kompleks dan pengalaman pengguna yang mulus, berfokus pada efisiensi sistem dan optimalisasi kinerja SQL untuk industri pertambangan dan manufaktur.",
     },
     navigation: {
       about: "Tentang",
@@ -60,7 +60,7 @@ export const CONTENTS: Record<Language, Content> = {
       company: "PERUSAHAAN A",
       role: "Pengembang Full Stack",
       period: "2025 - 2026",
-      description: "Pengembang Full-Stack yang berspesialisasi dalam aplikasi web tingkat perusahaan. Mahir dalam berbagai tumpukan teknologi termasuk Laravel, Express.js, dan React.js, dilengkapi dengan pengalaman langsung dalam infrastruktur Google Cloud. Saya menjembatani kesenjangan antara logika industri yang kompleks dan pengalaman pengguna yang mulus, berfokus pada efisiensi sistem dan optimalisasi kinerja SQL untuk industri pertambangan dan manufaktur.",
+      description: "Pengembang Full Stack yang berspesialisasi dalam aplikasi web tingkat perusahaan. Mahir dalam berbagai tumpukan teknologi termasuk Laravel, Express.js, dan React.js, dilengkapi dengan pengalaman langsung dalam infrastruktur Google Cloud. Saya menjembatani kesenjangan antara logika industri yang kompleks dan pengalaman pengguna yang mulus, berfokus pada efisiensi sistem dan optimalisasi kinerja SQL untuk industri pertambangan dan manufaktur.",
     },
   },
 };

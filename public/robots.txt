@@ -1,0 +1,11 @@
+# Mengizinkan semua bot mesin pencari untuk merayapi website Anda
+User-agent: *
+Allow: /
+
+# Melarang bot masuk ke halaman sensitif (misal: panel admin atau dashboard user)
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /login/
+
+# Memberitahu Google letak Peta Situs (Sitemap) Anda
+Sitemap: https://irsyad.web.id
