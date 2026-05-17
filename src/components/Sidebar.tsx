@@ -28,14 +28,16 @@ export default function Sidebar({ activeSection, showLabels, onToggleLabels, lan
   };
 
   return (
-    <aside className="fixed right-8 top-1/2 -translate-y-1/2 z-50 flex flex-col items-end gap-2">
+    <aside className="fixed right-8 top-1/2 -translate-y-1/2 z-10 flex flex-col items-end gap-2">
       {navItems.map((item) => {
         const isActive = activeSection === item.id;
         return (
           <button
             key={item.id}
             onClick={() => scrollToSection(item.id)}
-            className="group flex items-center justify-end gap-3 cursor-pointer"
+            className="group flex items-center justify-end gap-3 cursor-pointer transition-transform hover:scale-115"
+            aria-label={item.label}
+            title={item.label}
           >
             <AnimatePresence mode="wait">
               {showLabels && (
@@ -54,7 +56,7 @@ export default function Sidebar({ activeSection, showLabels, onToggleLabels, lan
               )}
             </AnimatePresence>
             <div
-              className={`w-4 h-4 transition-all duration-200 ${!showLabels ? 'block' : 'hidden md:block'}`}
+              className={`w-4 h-4 transition-all duration-200 ${!showLabels ? 'block' : 'hidden'}`}
               style={{
                 backgroundColor: isActive ? 'var(--theme-color)' : '#d1d5db'
               }}
@@ -65,10 +67,10 @@ export default function Sidebar({ activeSection, showLabels, onToggleLabels, lan
 
       <button
         onClick={onToggleLabels}
-        className="mt-4 p-2 text-gray-500 hover:text-gray-800 transition-colors"
+        className="mt-4 cursor-pointer text-gray-500 hover:text-gray-800 transition-colors"
         aria-label="Toggle Navigation Labels"
       >
-        {showLabels ? <Eye size={20} /> : <EyeOff size={20} />}
+        {showLabels ? <EyeOff size={18} /> : <Eye size={18} />}
       </button>
     </aside>
   );
