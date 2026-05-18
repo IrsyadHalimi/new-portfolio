@@ -213,13 +213,13 @@ export const CERTIFICATION = [
   {
     id: 11,
     title: "PCAP: Programming Essentials in Python",
-    instance: "Dicoding",
+    instance: "PCAP",
     image: "certificate/PCAP_IrsyadHalimi_12210696_page-0001.jpg",
     url: "https://drive.google.com/file/d/1N_R7HgS1ZC7ztHNWK7_wOZFPEEuGuRMj/view?usp=drivesdk"
   },
   {
     id: 12,
-    title: "Project-Based Virtual Intern: Fullstack Developer Qwords x Rakamin Academy (November 2023)",
+    title: "Project-Based Virtual Intern (November 2023)",
     instance: "Diploy: Qwords X Rakamin",
     image: "certificate/PBI-rakamin.png",
     url: "https://drive.google.com/file/d/1xg65Ctl23jOgNiSTN4wgfEGSDxLaDleZ/view?usp=sharing"
@@ -227,16 +227,9 @@ export const CERTIFICATION = [
   {
     id: 13,
     title: "Pelatihan Junior Web Developer VSGA",
-    instance: "Vocational School Graduate Academy",
+    instance: "Digitalent Kominfo",
     image: "certificate/VSGA.png",
     url: "https://drive.google.com/file/d/1BEcHSG7kd-YGolnlMyW-z2XvrGUGTCyr/view?usp=drivesdk"
-  },
-  {
-    id: 14,
-    title: "AWS Cloud Practitioner Essentials Day",
-    instance: "AWS Training and Certification",
-    image: "certificate/AWS_Training_&_Certification_Certificate_of_Completion.webp",
-    url: "https://drive.google.com/file/d/1Hi8kub4-KldTBeExrGVI8oCVisGYFTSc/view?usp=drive_link"
   },
 ];
 
@@ -246,24 +239,27 @@ export const PROJECTS = [
     height: 'h-80',
     title: "Eventify",
     images: ["projects/eventify-(3).png", "projects/eventify-(2).png", "projects/eventify-(1).png", "projects/eventify-(4).png"],
-    url: "https://github.com/IrsyadHalimi/penjadwalan_shift",
-    description: ""
+    url: "https://github.com/IrsyadHalimi/event-management-platform",
+    description: "",
+    tech: ["nextdotjs", "express", "react", "tailwindcss", "typescript", "prisma", "postgresql", "docker"]
   },
   {
     id: 21,
     height: 'h-80',
     title: "Fuel - Davai Mobile",
     images: ["projects/fuel-(5).jpeg", "projects/fuel-(2).jpeg", "projects/fuel-(1).jpeg", "projects/fuel-(4).jpeg", "projects/fuel-(3).jpeg"],
-    url: "https://github.com/IrsyadHalimi/penjadwalan_shift",
-    description: ""
+    url: "",
+    description: "",
+    tech: ["laravel", "flutter"]
   },
   {
     id: 19,
     height: 'h-80',
     title: "Davai",
     images: ["projects/davai-1.webp", "projects/davai-2.webp", "projects/davai-3.webp", "projects/davai-4.png", "projects/davai-5.png"],
-    url: "https://github.com/IrsyadHalimi/penjadwalan_shift",
-    description: ""
+    url: "",
+    description: "thriveni.co.id",
+    tech: ["nextdotjs", "laravel", "livewire", "react", "tailwindcss", "jquery", "microsoftsqlserver", "docker"]
   },
   
   {
@@ -272,31 +268,47 @@ export const PROJECTS = [
     title: "Redesign Qwords Landing Page",
     images: ["projects/Qwords.png"],
     url: "https://github.com/IrsyadHalimi/redesign-qwords-landing-page",
-    description: "Saya berpartisipasi dalam merancang ulang (redesign) website landing page perusahaan Qwords melalui program Diploy: Qwords x Rakamin Fullstack Developer Project Based Internship. Proyek ini dibangun menggunakan framework PHP CodeIgniter 3 dan Bootstrap 5."
+    description: "",
+    tech: ["codeigniter", "bootstrap"]
   },
+  
+  {
+    id: 18,
+    height: 'h-64',
+    title: "AIS",
+    images: ["projects/ais-1.png", "projects/ais-4.png", "projects/ais-2.png", "projects/ais-3.png"],
+    url: "",
+    description: "",
+    tech: ["laravel", "jquery", "bootstrap", "postgresql", "docker"]
+  },
+
   {
     id: 2,
     height: 'h-64',
     title: "Sitata",
     images: ["projects/Sitata.png"],
     url: "https://github.com/IrsyadHalimi/sitata",
-    description: ""
+    description: "",
+    tech: ["codeigniter", "jquery", "mysql"]
   },
   {
-    id: 18,
+    id: 1,
     height: 'h-64',
-    title: "AIS",
-    images: ["projects/ais-1.png", "projects/ais-4.png", "projects/ais-2.png", "projects/ais-3.png"],
+    title: "Operator Work Shift Scheduler",
+    images: ["projects/penjadwalan_shift_(1).png", "projects/penjadwalan_shift_(2).png", "projects/penjadwalan_shift_(3).png", "projects/penjadwalan_shift_(4).png"],
     url: "https://github.com/IrsyadHalimi/penjadwalan_shift",
-    description: ""
+    description: "",
+    tech: ["laravel", "bootstrap", "jquery", "livewire", "mysql"]
   },
+  
   {
-    id: 4,
+    id: 14,
     height: 'h-64',
-    title: "CattleDiag",
-    images: ["projects/CattleDiag.png"],
-    url: "https://github.com/IrsyadHalimi/CattleDiag",
-    description: ""
+    title: "PPE Detection",
+    images: ["projects/python_1.png"],
+    url: "",
+    description: "",
+    tech: ["python", "flask"]
   },
   {
     id: 5,
@@ -304,23 +316,18 @@ export const PROJECTS = [
     title: "Sibershop",
     images: ["projects/Sibershop.png"],
     url: "https://github.com/IrsyadHalimi/SIBERSHOP",
-    description: ""
+    description: "",
+    tech: ["codeigniter", "bootstrap", "mysql"]
   },
   
   {
-    id: 1,
+    id: 4,
     height: 'h-64',
-    title: "Operator Work Shift Scheduler",
-    images: ["projects/penjadwalan_shift.png"],
-    url: "https://github.com/IrsyadHalimi/penjadwalan_shift",
-    description: ""
+    title: "CattleDiag",
+    images: ["projects/CattleDiag.png"],
+    url: "https://github.com/IrsyadHalimi/CattleDiag",
+    description: "",
+    tech: ["nextdotjs", "kotlin", "googlecloud"]
   },
-  {
-    id: 6,
-    height: 'h-64',
-    title: "Notes App Back-End",
-    images: ["projects/Notes-API.png"],
-    url: "https://github.com/IrsyadHalimi/notes-app-back-end",
-    description: ""
-  },
+
 ];

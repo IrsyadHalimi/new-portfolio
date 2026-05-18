@@ -17,6 +17,67 @@ export interface ProjectType {
   images: string[];
   url: string;
   description: string;
+  tech: string[],
+}
+
+function ExperienceCard({ exp }: {
+    exp: any;
+}) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const descriptionText = exp?.description || "";
+  
+  // Batas karakter sebelum dipotong
+  const characterLimit = 150;
+  const isLongText = descriptionText.length > characterLimit;
+
+  const displayedDescription = isExpanded || !isLongText
+    ? descriptionText
+    : `${descriptionText.substring(0, characterLimit)}...`;
+
+  return (
+    <motion.div 
+      initial={{ opacity: 0, rotateX: 45 }}
+      whileInView={{ opacity: 1, rotateX: 0 }}
+      viewport={{ once: false, amount: 0.2 }} // Diubah ke 0.2 agar animasi lebih mulus saat di-scroll di HP
+      transition={{ duration: 0.8 }}
+      className="p-6 md:p-10 text-white max-w-4xl relative overflow-hidden group mb-6"
+      style={{ backgroundColor: 'var(--theme-color)' }}
+    >
+      <div className="md:absolute top-0 right-0 mb-3 md:mb-0 md:p-8 text-xs md:text-md font-black pointer-events-none">
+        {exp?.period}
+      </div>
+      
+      <img 
+        className="max-h-10 max-w-20 md:max-w-25 bg-white mb-3 md:mb-6 mt-0 object-contain" 
+        src={exp?.logo} 
+        alt="Company Logo" 
+        loading="lazy" 
+      />
+      
+      <h2 className="text-md md:text-2xl font-bold mb-3 md:mb-4 tracking-tight">
+        {exp?.company}
+      </h2>
+      
+      <h3 className="text-md md:text-2xl font-medium mb-3 md:mb-6 block">
+        {exp?.role}
+      </h3>
+      
+      <div className="border-l-4 border-white/20 pl-3 md:pl-8">
+        <p className="text-xs md:text-md leading-relaxed opacity-90 transition-all duration-300">
+          {displayedDescription}
+        </p>
+        
+        {isLongText && (
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="mt-3 text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/20 active:scale-95 px-3 py-1 rounded transition-all cursor-pointer inline-block"
+          >
+            {isExpanded ? "Show Less" : "Read More..."}
+          </button>
+        )}
+      </div>
+    </motion.div>
+  );
 }
 
 export default function App() {
@@ -26,6 +87,15 @@ export default function App() {
   const [themeColor, setThemeColor] = useState(THEME_COLORS[0]);
   const [activeProject, setActiveProject] = useState<ProjectType | null>(null);
   const [currentImgIdx, setCurrentImgIdx] = useState(0);
+
+  const content = CONTENTS[lang];
+
+  const experiences = [
+    content.experience,
+    content.experience_2,
+    content.experience_3,
+    content.experience_4
+  ].filter(Boolean);
 
   const SKILL_LOGOS: Record<string, string> = {
     'PHP': 'php',
@@ -58,8 +128,6 @@ export default function App() {
     if (!activeProject) return;
     setCurrentImgIdx((prev) => (prev - 1 + activeProject.images.length) % activeProject.images.length);
   };
-  
-  const content = CONTENTS[lang];
 
   useEffect(() => {
     document.documentElement.style.setProperty('--theme-color', themeColor.value);
@@ -204,109 +272,65 @@ export default function App() {
 
           {/* Experience Section */}
           <section id="experience" className="min-h-screen flex flex-col justify-center py-20">
-            <h3 className="text-lg font-bold uppercase tracking-[0.3em] mb-3">/ {content.navigation.experience}</h3>
             <motion.div 
               initial={{ opacity: 0, rotateX: 45 }}
               whileInView={{ opacity: 1, rotateX: 0 }}
               viewport={{ once: false, amount: 0.4 }}
               transition={{ duration: 0.8 }}
-              className="p-6 md:p-10 text-white max-w-4xl relative overflow-hidden group"
-              style={{ backgroundColor: 'var(--theme-color)' }}
+              className="max-w-4xl relative overflow-hidden group"
             >
-              <div className="md:absolute top-0 right-0 mb-3 md:mb-0 md:p-8 text-xs md:text-md font-black pointer-events-none">{content.experience.period}</div>
-              <img className="max-h-10 max-w-20 md:max-w-25 bg-white mb-3 md:mb-6 mt-0" src={content.experience.logo} alt="Company Logo" 
-              loading="lazy" />
-              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 tracking-tight">{content.experience.company}</h2>
-              <h3 className="text-xl md:text-2xl font-medium mb-3 md:mb-6 block">{content.experience.role}</h3>
-              <p className="text-xs md:text-md leading-relaxed opacity-90 border-l-4 border-white/20 pl-3 md:pl-8">
-                {content.experience.description}
-              </p>
+              <h3 className="text-lg font-bold uppercase tracking-[0.3em] mb-3">/ {content.navigation.experience}</h3>
             </motion.div>
-            <motion.div 
-              initial={{ opacity: 0, rotateX: 45 }}
-              whileInView={{ opacity: 1, rotateX: 0 }}
-              viewport={{ once: false, amount: 0.4 }}
-              transition={{ duration: 0.8 }}
-              className="p-6 md:p-10 text-white max-w-4xl relative overflow-hidden group"
-              style={{ backgroundColor: 'var(--theme-color)' }}
-            >
-              <div className="md:absolute top-0 right-0 mb-3 md:mb-0 md:p-8 text-xs md:text-md font-black pointer-events-none">{content.experience_2.period}</div>
-              <img className="max-h-10 max-w-20 md:max-w-25 bg-white mb-3 md:mb-6 mt-0" src={content.experience_2.logo} alt="Company Logo" 
-              loading="lazy" />
-              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 tracking-tight">{content.experience_2.company}</h2>
-              <h3 className="text-xl md:text-2xl font-medium mb-3 md:mb-6 block">{content.experience_2.role}</h3>
-              <p className="text-xs md:text-md leading-relaxed opacity-90 border-l-4 border-white/20 pl-3 md:pl-8">
-                {content.experience_2.description}
-              </p>
-            </motion.div>
-            <motion.div 
-              initial={{ opacity: 0, rotateX: 45 }}
-              whileInView={{ opacity: 1, rotateX: 0 }}
-              viewport={{ once: false, amount: 0.4 }}
-              transition={{ duration: 0.8 }}
-              className="p-6 md:p-10 text-white max-w-4xl relative overflow-hidden group"
-              style={{ backgroundColor: 'var(--theme-color)' }}
-            >
-              <div className="md:absolute top-0 right-0 mb-3 md:mb-0 md:p-8 text-xs md:text-md font-black pointer-events-none">{content.experience_3.period}</div>
-              <img className="max-h-10 max-w-20 md:max-w-25 bg-white mb-3 md:mb-6 mt-0" src={content.experience_3.logo} alt="Company Logo" 
-              loading="lazy" />
-              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 tracking-tight">{content.experience_3.company}</h2>
-              <h3 className="text-xl md:text-2xl font-medium mb-3 md:mb-6 block">{content.experience_3.role}</h3>
-              <p className="text-xs md:text-md leading-relaxed opacity-90 border-l-4 border-white/20 pl-3 md:pl-8">
-                {content.experience_3.description}
-              </p>
-            </motion.div>
-            <motion.div 
-              initial={{ opacity: 0, rotateX: 45 }}
-              whileInView={{ opacity: 1, rotateX: 0 }}
-              viewport={{ once: false, amount: 0.4 }}
-              transition={{ duration: 0.8 }}
-              className="p-6 md:p-10 text-white max-w-4xl relative overflow-hidden group"
-              style={{ backgroundColor: 'var(--theme-color)' }}
-            >
-              <div className="md:absolute top-0 right-0 mb-3 md:mb-0 md:p-8 text-xs md:text-md font-black pointer-events-none">{content.experience_4.period}</div>
-              <img className="max-h-10 max-w-20 md:max-w-25 bg-white mb-3 md:mb-6 mt-0" src={content.experience_4.logo} alt="Company Logo" 
-              loading="lazy" />
-              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 tracking-tight">{content.experience_4.company}</h2>
-              <h3 className="text-xl md:text-2xl font-medium mb-3 md:mb-6 block">{content.experience_4.role}</h3>
-              <p className="text-xs md:text-md leading-relaxed opacity-90 border-l-4 border-white/20 pl-3 md:pl-8">
-                {content.experience_4.description}
-              </p>
-            </motion.div>
+            {experiences.map((exp, index) => (
+              <ExperienceCard key={index} exp={exp} />
+            ))}
           </section>
 
           {/* Certification */}
-          <section id="certification" className="min-h-screen" style={{ borderColor: 'var(--theme-color)' }}>
+          <section id="certification" className="py-20 min-h-screen" style={{ borderColor: 'var(--theme-color)' }}>
             <motion.div 
               initial={{ opacity: 0, rotateX: 45 }}
               whileInView={{ opacity: 1, rotateX: 1 }}
               viewport={{ once: false, amount: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h3 className="text-lg font-bold uppercase tracking-[0.3em] mb-3">/ {content.navigation.certification}</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+              <h3 className="text-lg font-bold uppercase tracking-[0.3em] mb-3">
+                / {content.navigation.certification}
+              </h3>
+              
+              {/* Container Carousel: Menggunakan overflow horizontal dan snapping */}
+              <div className="flex gap-6 overflow-x-auto pb-6 pt-2 scrollbar-thin scroll-smooth snap-x snap-mandatory">
                 {CERTIFICATION.map((cert, idx) => (
                   <a 
                     href={cert.url} 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     key={cert.id}
-                    className="block no-underline text-current"
+                    className="block no-underline text-current shrink-0 w-[85%] sm:w-[45%] md:w-[30%] lg:w-[23%] snap-start"
                   >
                     <motion.div 
-                      whileHover={{ y: -10 }}
-                      // Mengubah h-64 menjadi min-h-[18rem] agar tinggi fleksibel jika judul sangat panjang
+                      whileHover={{ y: -5 }}
                       className="min-h-[18rem] h-full bg-gray-50 border-2 p-5 md:p-8 flex flex-col justify-between transition-shadow hover:shadow-lg"
                       style={{ borderColor: 'var(--theme-color)' }}
                     >
                       {/* Bagian Atas: Garis Tema & Info Instansi */}
                       <div>
                         <div className="w-12 h-0.5 mb-4" style={{ backgroundColor: 'var(--theme-color)' }} />
-                        <img src={cert.image} alt="" />
+                        
+                        {/* Pembungkus Gambar dengan Rasio Tetap & Lazy Load agar ringan */}
+                        <div className="w-full flex items-center justify-start bg-gray-100/50 rounded">
+                          <img 
+                            src={cert.image} 
+                            alt={`Logo ${cert.instance}`}
+                            loading="lazy"  
+                            decoding="async" 
+                            className="max-w-full max-h-full object-contain"
+                          />
+                        </div>
                       </div>
 
                       {/* Bagian Tengah: Judul Sertifikat Dinamis */}
-                      <div className="my-4">
+                      <div>
                         <div className="text-xs font-bold opacity-40 mb-1">{cert.instance}</div>
                         <h3 className="text-xs md:text-xs font-extrabold leading-snug">
                           {cert.title}
@@ -329,9 +353,16 @@ export default function App() {
           {/* Projects Section */}
           <section id="projects" className="py-20 min-h-screen">
             {/* ─── GRID UTAMA PROJECTS ─── */}
-            <h3 className="text-lg font-bold uppercase tracking-[0.3em] mb-12">
+            <motion.div
+              initial={{ opacity: 0, rotateX: 45 }}
+              whileInView={{ opacity: 1, rotateX: 0 }}
+              viewport={{ once: false, amount: 0.4 }}
+              transition={{ duration: 0.8 }}
+            > 
+            <h3 className="text-lg font-bold uppercase tracking-[0.3em] mb-3">
               / {content?.navigation?.projects || "Projects"}
             </h3>
+            </motion.div>
 
             <motion.div
               initial="hidden"
@@ -388,7 +419,7 @@ export default function App() {
                     exit={{ y: 50, opacity: 0, scale: 0.95 }}
                     transition={{ type: "spring", duration: 0.5 }}
                     onClick={(e) => e.stopPropagation()} // Mencegah modal tertutup saat konten diklik
-                    className="bg-white max-w-4xl w-full border-4 flex flex-col md:flex-row shadow-2xl overflow-hidden"
+                    className="bg-white max-w-4xl w-full flex flex-col md:flex-row shadow-2xl overflow-hidden"
                     style={{ borderColor: 'var(--theme-color)' }}
                   >
                     
@@ -453,23 +484,49 @@ export default function App() {
                             ESC ✕
                           </button>
                         </div>
-                        <h4 className="text-xl md:text-2xl font-black mb-3 leading-tight">{activeProject.title}</h4>
+                        <h4 className="text-md md:text-2xl font-black mb-3 leading-tight">{activeProject.title}</h4>
                         <div className="w-12 h-1 mb-4" style={{ backgroundColor: 'var(--theme-color)' }} />
                         <p className="text-sm leading-relaxed text-gray-600 font-medium mb-6">
                           {activeProject.description}
                         </p>
+                        {activeProject.tech && activeProject.tech.length > 0 && (
+                          <div className="mb-6">
+                            <span className="block text-[10px] font-bold tracking-wider uppercase opacity-40 mb-2">Tech Stack</span>
+                            <div className="flex flex-wrap gap-3">
+                              {activeProject.tech.map((techName) => (
+                                <div 
+                                  key={techName} 
+                                  className="p-1.5 bg-gray-50 border border-gray-100 rounded hover:border-gray-300 transition-colors group relative"
+                                  title={techName}
+                                >
+                                  <img 
+                                    src={`https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/${techName}.svg`} 
+                                    alt={techName}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity"
+                                    // Error fallback jika nama slug di array tidak sesuai dengan nama di Simple Icons
+                                    onError={(e) => { e.currentTarget.style.display = 'none'; }} 
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
 
                       <div>
-                        <a
+                        {activeProject.url && <a
                           href={activeProject.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-block text-center w-full py-3 text-xs font-bold uppercase tracking-wider text-white transition-transform active:scale-95 shadow-md"
                           style={{ backgroundColor: 'var(--theme-color)' }}
                         >
-                          Kunjungi Repositori GitHub →
+                          Repository →
                         </a>
+                        }
+                        
                       </div>
                     </div>
 
@@ -481,7 +538,14 @@ export default function App() {
 
           {/* Skills */}
           <section id="skills" className="min-h-screen justify-center py-20">
-            <h3 className="text-lg font-bold uppercase tracking-[0.3em] mb-3">/ {content.navigation.skills}</h3>
+            <motion.div
+              initial={{ opacity: 0, rotateX: 45 }}
+              whileInView={{ opacity: 1, rotateX: 0 }}
+              viewport={{ once: false, amount: 0.4 }}
+              transition={{ duration: 0.8 }}
+            > 
+              <h3 className="text-lg font-bold uppercase tracking-[0.3em] mb-3">/ {content.navigation.skills}</h3>
+            </motion.div>
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -515,9 +579,6 @@ export default function App() {
                         alt={`${skill} logo`} 
                         className="w-4 h-4 md:w-5 md:h-5 object-contain transition-all duration-200 group-hover:invert group-hover:brightness-200"
                         // Menggunakan filter CSS bawaan untuk mewarnai SVG hitam menjadi mengikuti warna tema utama Anda
-                        style={{
-                          filter: 'contrast(0.5) sepia(1) hue-rotate(180deg) saturate(5)' // Trik CSS mewarnai gambar hitam mengikuti aksen
-                        }}
                         loading="lazy"
                       />
                       
@@ -539,22 +600,65 @@ export default function App() {
             >
               <h3 className="text-lg font-bold uppercase tracking-[0.3em] mb-3">/ {content.navigation.contact}</h3>
               <div className="md:space-y-8">
-                <div className="flex flex-col md:flex-wrap gap-3 font-black text-xl md:text-2xl tracking-tighter">
+                <div className="flex flex-col md:flex-wrap gap-3 font-black text-md md:text-2xl tracking-tighter">
                   <a 
                   href="mailto:irsyadhalimi08@gmail.com"
-                  className="text-xl md:text-2xl font-black block hover:underline transition-all break-all md:break-normal"
+                  className="text-md md:text-2xl font-black block hover:underline transition-all break-all md:break-normal"
                 >
                   irsyadhalimi08@gmail.com
                 </a>
                 <a 
                   href="https://wa.me/6288220702065"
-                  className="text-xl md:text-2xl font-black block hover:underline transition-all break-all md:break-normal"
+                  className="text-md md:text-2xl font-black block hover:underline transition-all break-all md:break-normal"
                 >
                   +62 88220702065 (WhatsApp)
                 </a>
-                  <a href="https://www.linkedin.com/in/irsyadhalimi" className="hover:underline">LinkedIn</a>
-                  <a href="http://github.com/IrsyadHalimi" className="hover:underline">GitHub</a>
-                  <a href="https://www.instagram.com/irsyadhalimmi" className="hover:underline">Instagram</a>
+                <div className="flex gap-5 items-center">
+                  {/* LinkedIn */}
+                  <a 
+                    href="https://www.linkedin.com/in/irsyadhalimi" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="opacity-70 hover:opacity-100 transition-opacity"
+                    aria-label="LinkedIn"
+                  >
+                    <img 
+                      src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linkedin.svg" 
+                      alt="LinkedIn"
+                      className="w-6 h-6 md:w-10 md:h-10" 
+                    />
+                  </a>
+
+                  {/* GitHub */}
+                  <a 
+                    href="http://github.com/IrsyadHalimi" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="opacity-70 hover:opacity-100 transition-opacity"
+                    aria-label="GitHub"
+                  >
+                    <img 
+                      src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg" 
+                      alt="GitHub"
+                      className="w-6 h-6 md:w-10 md:h-10 filter dark:invert"
+                    />
+                  </a>
+
+                  {/* Instagram */}
+                  <a 
+                    href="https://www.instagram.com/irsyadhalimmi" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="opacity-70 hover:opacity-100 transition-opacity"
+                    aria-label="Instagram"
+                  >
+                    <img 
+                      src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg" 
+                      alt="Instagram"
+                      className="w-6 h-6 md:w-10 md:h-10 filter dark:invert"
+                    />
+                  </a>
+                </div>
                 </div>
               </div>
             </motion.div>
