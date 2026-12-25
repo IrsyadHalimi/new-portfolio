@@ -99,6 +99,7 @@ export const CONTENT: Record<Language, Content> = {
     ],
     ui: {
       repository: 'Repository',
+      learning: 'Learning',
       openGallery: 'View images of',
       close: 'Close',
       previous: 'Previous',
@@ -206,6 +207,7 @@ export const CONTENT: Record<Language, Content> = {
     ],
     ui: {
       repository: 'Repositori',
+      learning: 'Dipelajari',
       openGallery: 'Lihat gambar',
       close: 'Tutup',
       previous: 'Sebelumnya',

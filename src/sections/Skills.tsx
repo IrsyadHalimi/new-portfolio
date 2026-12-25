@@ -4,7 +4,7 @@ import { SKILL_GROUPS } from '../data/portfolio';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export function Skills() {
-  const { navigation, skillGroups } = useLanguage().content;
+  const { navigation, skillGroups, ui } = useLanguage().content;
 
   return (
     <Section id="skills" title={navigation.skills}>
@@ -17,7 +17,7 @@ export function Skills() {
                 <li key={skill.slug}>
                   <BrandIcon slug={skill.slug} />
                   <span>{skill.name}</span>
-                  {skill.learning && <span className="skill-badge">Learning</span>}
+                  {skill.learning && <span className="skill-badge">{ui.learning}</span>}
                 </li>
               ))}
             </ul>

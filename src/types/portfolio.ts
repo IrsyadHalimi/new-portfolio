@@ -33,6 +33,7 @@ export interface Content {
   experiences: ExperienceItem[];
   ui: {
     repository: string;
+    learning: string;
     openGallery: string;
     close: string;
     previous: string;
