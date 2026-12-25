@@ -31,9 +31,11 @@ const ProjectCard = memo(function ProjectCard({
         <img src={project.images[0]} alt="" loading="lazy" />
       </button>
       <h3>{project.title}</h3>
-      <p className="project-tech">
-        {project.tech.map((slug) => getBrandIcon(slug)?.title ?? slug).join(', ')}
-      </p>
+      {project.tech.length > 0 && (
+        <p className="project-tech">
+          {project.tech.map((slug) => getBrandIcon(slug)?.title ?? slug).join(', ')}
+        </p>
+      )}
       {project.url && (
         <a className="text-link" href={project.url} target="_blank" rel="noreferrer">
           {repositoryLabel}

@@ -194,6 +194,21 @@ export const CERTIFICATIONS: readonly CertificationItem[] = [
 
 export const PROJECTS: readonly ProjectItem[] = [
   {
+    id: 22,
+    title: 'FIMCS - Fuel Management',
+    images: [
+      '/projects/fimcs-fuel-kpi-summary.webp',
+      '/projects/fimcs-fuel-ai-dashboard.webp',
+      '/projects/fimcs-fuel-transaction-screening.webp',
+      '/projects/fimcs-fuel-anomaly-detection.webp',
+      '/projects/fimcs-fuel-stocktake-deviation.webp',
+      '/projects/fimcs-fuel-fuel-report.webp',
+    ],
+    url: '',
+    description: '',
+    tech: [],
+  },
+  {
     id: 20,
     title: 'Eventify',
     images: [
