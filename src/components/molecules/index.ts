@@ -1,9 +1,0 @@
-export { CertificationCard } from './CertificationCard';
-export { ExperienceCard } from './ExperienceCard';
-export { ImageCarousel } from './ImageCarousel';
-export { LanguageToggle } from './LanguageToggle';
-export { NavItem } from './NavItem';
-export { ProjectCard } from './ProjectCard';
-export { SkillPill } from './SkillPill';
-export { SocialLinkIcon } from './SocialLinkIcon';
-export { ThemePicker } from './ThemePicker';

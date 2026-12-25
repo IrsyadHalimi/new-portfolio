@@ -1,9 +1,0 @@
-export { CertificationSection } from './CertificationSection';
-export { ContactSection } from './ContactSection';
-export { ExperienceSection } from './ExperienceSection';
-export { HeroSection } from './HeroSection';
-export { ProjectModal } from './ProjectModal';
-export { ProjectsSection } from './ProjectsSection';
-export { Sidebar } from './Sidebar';
-export { SkillsSection } from './SkillsSection';
-export { TopControls } from './TopControls';

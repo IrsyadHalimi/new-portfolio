@@ -1,19 +1,13 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HelmetProvider } from 'react-helmet-async';
-import App from './App.tsx';
+import App from './App';
 import './index.css';
 
-const rootElement = document.getElementById('root');
+const root = document.getElementById('root');
+if (!root) throw new Error('Root element #root not found');
 
-if (!rootElement) {
-  throw new Error('Root element #root not found');
-}
-
-createRoot(rootElement).render(
+createRoot(root).render(
   <StrictMode>
-    <HelmetProvider>
-      <App />
-    </HelmetProvider>
+    <App />
   </StrictMode>,
 );

@@ -8,55 +8,39 @@ export type SectionId =
   | 'skills'
   | 'contact';
 
-export interface HeroContent {
-  greeting: string;
-  role: string;
-  description: string;
-}
-
-export type NavigationLabels = Record<SectionId, string>;
+export type SkillGroupId = 'languages' | 'database' | 'backend' | 'frontend' | 'tools';
 
 export interface ExperienceItem {
   id: string;
   company: string;
   role: string;
   period: string;
-  description: string;
-  logo: string;
+  points: string[];
+  logo?: string; // initials are shown when there is no logo file
 }
 
-export interface UILabels {
-  readMore: string;
-  showLess: string;
-  certificateFooter: string;
-  viewDetails: string;
-  projectDetails: string;
-  techStack: string;
-  repository: string;
-  closeModal: string;
-  toggleNavLabels: string;
-  previousImage: string;
-  nextImage: string;
-  switchLanguage: string;
-}
-
-export interface SeoContent {
-  title: string;
-  description: string;
-}
-
-export interface PortfolioContent {
-  seo: SeoContent;
-  hero: HeroContent;
-  navigation: NavigationLabels;
+export interface Content {
+  meta: { title: string; description: string };
+  navigation: Record<SectionId, string>;
+  hero: {
+    role: string;
+    summary: string;
+    facts: { label: string; value: string }[];
+    primaryAction: string;
+    secondaryAction: string;
+  };
+  skillGroups: Record<SkillGroupId, string>;
   experiences: ExperienceItem[];
-  ui: UILabels;
-}
-
-export interface ThemeColor {
-  id: string;
-  value: string;
-  label: string;
+  ui: {
+    repository: string;
+    openGallery: string;
+    close: string;
+    previous: string;
+    next: string;
+    switchLanguage: string;
+    lightMode: string;
+    darkMode: string;
+  };
 }
 
 export interface CertificationItem {
@@ -79,6 +63,12 @@ export interface ProjectItem {
 export interface SkillItem {
   name: string;
   slug: string;
+  learning?: boolean;
+}
+
+export interface SkillGroup {
+  id: SkillGroupId;
+  skills: SkillItem[];
 }
 
 export interface ContactLinkItem {
@@ -97,5 +87,6 @@ export interface SocialLinkItem {
 
 export interface BrandIconData {
   title: string;
+  viewBox?: string; // defaults to 0 0 24 24
   path: string;
 }
