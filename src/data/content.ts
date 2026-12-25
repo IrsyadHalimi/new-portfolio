@@ -35,6 +35,10 @@ export const CONTENT: Record<Language, Content> = {
       ai: 'AI tools & agents',
       tools: 'Other tools',
     },
+    projectSummaries: {
+      22: 'Mining operations platform: Fuel, Maintenance, and Weight Scale.',
+      25: 'Field apps for fuel transactions and equipment inspection.',
+    },
     experiences: [
       {
         id: 'sumber-mitra-jaya',
@@ -142,6 +146,10 @@ export const CONTENT: Record<Language, Content> = {
       frontend: 'Frontend',
       ai: 'Alat & agen AI',
       tools: 'Alat lainnya',
+    },
+    projectSummaries: {
+      22: 'Platform operasional tambang: Fuel, Maintenance, dan Weight Scale.',
+      25: 'Aplikasi lapangan untuk transaksi fuel dan inspeksi alat.',
     },
     experiences: [
       {

@@ -31,6 +31,7 @@ export interface Content {
   };
   skillGroups: Record<SkillGroupId, string>;
   experiences: ExperienceItem[];
+  projectSummaries: Partial<Record<number, string>>;
   ui: {
     repository: string;
     learning: string;

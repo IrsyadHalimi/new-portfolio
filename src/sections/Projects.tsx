@@ -8,6 +8,7 @@ import type { ProjectItem } from '../types/portfolio';
 
 interface ProjectCardProps {
   project: ProjectItem;
+  summary?: string;
   galleryLabel: string;
   repositoryLabel: string;
   onOpen: (project: ProjectItem) => void;
@@ -16,6 +17,7 @@ interface ProjectCardProps {
 // Memoised so opening or closing the dialog leaves the grid untouched.
 const ProjectCard = memo(function ProjectCard({
   project,
+  summary,
   galleryLabel,
   repositoryLabel,
   onOpen,
@@ -31,6 +33,7 @@ const ProjectCard = memo(function ProjectCard({
         <img src={project.images[0]} alt="" loading="lazy" />
       </button>
       <h3>{project.title}</h3>
+      {summary && <p className="project-summary">{summary}</p>}
       {project.tech.length > 0 && (
         <p className="project-tech">
           {project.tech.map((slug) => getBrandIcon(slug)?.title ?? slug).join(', ')}
@@ -46,7 +49,7 @@ const ProjectCard = memo(function ProjectCard({
 });
 
 export function Projects() {
-  const { navigation, ui } = useLanguage().content;
+  const { navigation, projectSummaries, ui } = useLanguage().content;
   const [selected, setSelected] = useState<ProjectItem | null>(null);
   const close = useCallback(() => setSelected(null), []);
 
@@ -57,6 +60,7 @@ export function Projects() {
           <ProjectCard
             key={project.id}
             project={project}
+            summary={projectSummaries[project.id]}
             galleryLabel={ui.openGallery}
             repositoryLabel={ui.repository}
             onOpen={setSelected}
