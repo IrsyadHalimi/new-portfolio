@@ -8,7 +8,7 @@ export type SectionId =
   | 'skills'
   | 'contact';
 
-export type SkillGroupId = 'languages' | 'database' | 'backend' | 'frontend' | 'tools';
+export type SkillGroupId = 'languages' | 'database' | 'backend' | 'frontend' | 'ai' | 'tools';
 
 export interface ExperienceItem {
   id: string;

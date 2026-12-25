@@ -32,6 +32,7 @@ export const CONTENT: Record<Language, Content> = {
       database: 'Database',
       backend: 'Backend',
       frontend: 'Frontend',
+      ai: 'AI tools & agents',
       tools: 'Other tools',
     },
     experiences: [
@@ -138,6 +139,7 @@ export const CONTENT: Record<Language, Content> = {
       database: 'Database',
       backend: 'Backend',
       frontend: 'Frontend',
+      ai: 'Alat & agen AI',
       tools: 'Alat lainnya',
     },
     experiences: [

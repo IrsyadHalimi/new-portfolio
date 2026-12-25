@@ -45,6 +45,14 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     ],
   },
   {
+    id: 'ai',
+    skills: [
+      { name: 'Claude', slug: 'claude' },
+      { name: 'Antigravity', slug: 'antigravity' },
+      { name: 'Ollama', slug: 'ollama' },
+    ],
+  },
+  {
     id: 'tools',
     skills: [
       { name: 'Git', slug: 'git' },
