@@ -209,7 +209,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     url: '',
     description: '',
-    tech: ['django', 'react'],
+    tech: ['django', 'react', 'tailwindcss', 'postgresql'],
   },
   {
     id: 25,
@@ -294,7 +294,15 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 3,
     title: 'Redesign Qwords Landing Page',
-    images: ['/projects/Qwords.png'],
+    images: [
+      '/projects/qwords-hero.webp',
+      '/projects/qwords-domain.webp',
+      '/projects/qwords-services.webp',
+      '/projects/qwords-solutions.webp',
+      '/projects/qwords-website.webp',
+      '/projects/qwords-partners.webp',
+      '/projects/qwords-footer.webp',
+    ],
     url: 'https://github.com/IrsyadHalimi/redesign-qwords-landing-page',
     description: '',
     tech: ['codeigniter', 'bootstrap'],
@@ -318,7 +326,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     images: ['/projects/Sitata.png'],
     url: 'https://github.com/IrsyadHalimi/sitata',
     description: '',
-    tech: ['codeigniter', 'jquery', 'mysql'],
+    tech: ['codeigniter', 'bootstrap', 'jquery', 'mysql'],
   },
   {
     id: 1,
@@ -355,6 +363,6 @@ export const PROJECTS: readonly ProjectItem[] = [
     images: ['/projects/CattleDiag.png'],
     url: 'https://github.com/IrsyadHalimi/CattleDiag',
     description: '',
-    tech: ['nextdotjs', 'kotlin', 'googlecloud'],
+    tech: ['Hapi.js', 'googlecloud', 'nextdotjs', 'kotlin'],
   },
 ] as const;

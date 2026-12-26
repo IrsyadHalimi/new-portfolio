@@ -139,7 +139,10 @@
   .project-image:hover { background: var(--panel-hover); }
   .project-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
   .project h3 { margin-top: 1rem; font-size: 1.25rem; }
-  .project-summary { margin-block: 0.25rem 0.4rem; }
+  .project-origin { color: var(--accent); font-size: 0.9rem; font-weight: 500; }
+  /* Always two lines, so cards in a row stay level; the dialog shows the full text. */
+  .project-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2lh; margin-block: 0.25rem 0.4rem; }
+  .dialog-summary { max-width: 65ch; margin: 1rem auto 0; text-align: center; }
   .project-tech { color: var(--muted); font-size: 0.95rem; }
   .text-link { display: inline-block; font-weight: 700; color: var(--accent); text-underline-offset: 0.3em; }
   .text-link:hover { text-decoration: underline; }
@@ -151,7 +154,7 @@
   .dialog-panel { padding: 1.25rem; }
   .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
   .dialog-head h3 { font-size: 1.35rem; }
-  .dialog-image { width: 100%; height: min(65dvh, 36rem); object-fit: contain; background: var(--panel); }
+  .dialog-image { width: 100%; height: min(55dvh, 36rem); object-fit: contain; background: var(--panel); }
   .dialog-nav { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 1rem; }
 
   /* Six skill groups: two rows of three */

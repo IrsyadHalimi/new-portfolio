@@ -4,11 +4,13 @@ import type { ProjectItem } from '../types/portfolio';
 
 interface ProjectDialogProps {
   project: ProjectItem;
+  origin?: string;
+  summary?: string;
   onClose: () => void;
 }
 
 // Mounted only while open, so the image index resets for every project.
-export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
+export function ProjectDialog({ project, origin, summary, onClose }: ProjectDialogProps) {
   const { ui } = useLanguage().content;
   const ref = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
@@ -52,7 +54,10 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
     >
       <div className="dialog-panel">
         <div className="dialog-head">
-          <h3 id="dialog-title">{project.title}</h3>
+          <div>
+            <h3 id="dialog-title">{project.title}</h3>
+            {origin && <p className="project-origin">{origin}</p>}
+          </div>
           <button type="button" className="control" onClick={close}>
             {ui.close}
           </button>
@@ -63,6 +68,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
           src={project.images[index]}
           alt={`${project.title} ${index + 1}`}
         />
+        {summary && <p className="dialog-summary">{summary}</p>}
         {total > 1 && (
           <div className="dialog-nav">
             <button type="button" className="control" onClick={() => step(-1)}>
