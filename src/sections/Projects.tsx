@@ -51,6 +51,9 @@ const ProjectCard = memo(function ProjectCard({
   );
 });
 
+// Returns a string, so the memoised card still skips re-rendering.
+const originLine = (origin: string | undefined, year: string) => [origin, year].filter(Boolean).join(' · ');
+
 export function Projects() {
   const { navigation, projectOrigins, projectSummaries, ui } = useLanguage().content;
   const [selected, setSelected] = useState<ProjectItem | null>(null);
@@ -63,7 +66,7 @@ export function Projects() {
           <ProjectCard
             key={project.id}
             project={project}
-            origin={projectOrigins[project.id]}
+            origin={originLine(projectOrigins[project.id], project.year)}
             summary={projectSummaries[project.id]}
             galleryLabel={ui.openGallery}
             repositoryLabel={ui.repository}
@@ -73,7 +76,7 @@ export function Projects() {
       </ul>
       {selected && <ProjectDialog
           project={selected}
-          origin={projectOrigins[selected.id]}
+          origin={originLine(projectOrigins[selected.id], selected.year)}
           summary={projectSummaries[selected.id]}
           onClose={close}
         />}

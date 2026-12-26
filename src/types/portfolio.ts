@@ -55,6 +55,7 @@ export interface CertificationItem {
 }
 
 export interface ProjectItem {
+  year: string;
   id: number;
   title: string;
   images: string[];
