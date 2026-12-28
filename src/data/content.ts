@@ -36,6 +36,7 @@ export const CONTENT: Record<Language, Content> = {
       tools: 'Other tools',
     },
     projectOrigins: {
+      26: 'Personal project',
       22: 'PT Sumber Mitra Jaya',
       25: 'PT Sumber Mitra Jaya',
       20: 'Personal project',
@@ -50,6 +51,7 @@ export const CONTENT: Record<Language, Content> = {
       4: 'Bangkit Academy',
     },
     projectSummaries: {
+      26: 'Vocabulary app for five languages with a world-travel theme: spaced repetition, levels as cities on an interactive globe, and light and dark mode. Built with AI assistance.',
       22: 'Mining operations platform covering Fuel, Maintenance, and Weight Scale, with dashboards, reports, and a data management panel. Used by admins, operators, and management, each with their own roles and permissions.',
       25: 'Field app for operators handling fuel transactions and equipment inspections.',
       20: 'Event ticketing, publishing, and promotion, with a separate tenant for each event and customer accounts.',
@@ -174,6 +176,7 @@ export const CONTENT: Record<Language, Content> = {
       tools: 'Alat lainnya',
     },
     projectOrigins: {
+      26: 'Proyek pribadi',
       22: 'PT Sumber Mitra Jaya',
       25: 'PT Sumber Mitra Jaya',
       20: 'Proyek pribadi',
@@ -188,6 +191,7 @@ export const CONTENT: Record<Language, Content> = {
       4: 'Bangkit Academy',
     },
     projectSummaries: {
+      26: 'Aplikasi hafalan kosakata lima bahasa bertema keliling dunia: pengulangan berjarak, level berupa kota di bola dunia interaktif, serta mode terang dan gelap. Dibuat dengan bantuan AI.',
       22: 'Platform operasional tambang untuk Fuel, Maintenance, dan Weight Scale, dilengkapi dashboard, laporan, dan panel manajemen data. Digunakan admin, operator, dan manajemen dengan role dan hak akses masing-masing.',
       25: 'Aplikasi untuk operator lapangan dalam transaksi fuel dan inspeksi alat.',
       20: 'Manajemen tiket, publikasi, dan promosi event, dengan tenant tersendiri untuk setiap event serta akun customer.',
